@@ -1,0 +1,285 @@
+/* Sidebar blanche avec effet glacé */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    /* Effet glassmorphism blanc */
+    background: rgba(255, 255, 255, 0.95); /* 👈 Blanc semi-transparent */
+    backdrop-filter: blur(20px) saturate(180%); /* 👈 Effet de flou glacé */
+    -webkit-backdrop-filter: blur(20px) saturate(180%); /* Safari */
+    border-right: 1px solid rgba(255, 255, 255, 0.3); /* 👈 Bordure transparente */
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    box-shadow: 
+      0 8px 32px rgba(31, 38, 135, 0.15), /* 👈 Ombre douce */
+      inset 0 1px 0 rgba(255, 255, 255, 0.8); /* 👈 Highlight interne */
+    transition: transform 0.3s ease;
+  }
+  
+  /* Header de la sidebar */
+  .sidebar-header {
+    padding: 2rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* 👈 Bordure glacée */
+    position: relative;
+    background: rgba(255, 255, 255, 0.1); /* 👈 Surbrillance légère */
+  }
+  
+  .profile-section {
+    text-align: center;
+  }
+  
+  .profile-image {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--primary-color);
+    box-shadow: 
+      0 0 20px rgba(37, 99, 235, 0.3), /* 👈 Lueur bleue */
+      0 4px 15px rgba(0, 0, 0, 0.1); /* 👈 Ombre douce */
+    backdrop-filter: blur(10px);
+  }
+  
+  .profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .profile-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--dark); /* 👈 Texte sombre sur fond blanc */
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); /* 👈 Lueur blanche douce */
+  }
+  
+  .profile-title {
+    font-size: 0.9rem;
+    color: var(--text-light);
+  }
+  
+  .close-btn {
+    display: none;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.4); /* 👈 Background glacé */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    font-size: 1.2rem;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: all 0.3s ease;
+  }
+  
+  .close-btn:hover {
+    color: var(--dark);
+    background: rgba(255, 255, 255, 0.6);
+    border-color: rgba(255, 255, 255, 0.7);
+    transform: scale(1.05); /* 👈 Léger agrandissement */
+  }
+  
+  /* Menu de navigation */
+  .nav-menu {
+    flex: 1;
+    list-style: none;
+    padding: 1rem 0;
+    background: rgba(255, 255, 255, 0.05); /* 👈 Background très subtil */
+  }
+  
+  .nav-item {
+    margin-bottom: 0.5rem;
+  }
+  
+  .nav-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 1rem;
+    text-align: left;
+    border-left: 3px solid transparent;
+    position: relative;
+  }
+  
+  /* Effet glassmorphism au hover */
+  .nav-link:hover {
+    background: rgba(255, 255, 255, 0.4); /* 👈 Background glacé */
+    backdrop-filter: blur(15px) saturate(120%);
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+    transform: translateX(8px); /* 👈 Décalage doux */
+    box-shadow: 
+      0 4px 20px rgba(37, 99, 235, 0.15), /* 👈 Ombre bleue */
+      inset 0 1px 0 rgba(255, 255, 255, 0.6); /* 👈 Highlight interne */
+  }
+  
+  /* Effet de brillance au hover */
+  .nav-link:hover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 100%
+    );
+    animation: shimmer 1.5s ease-in-out;
+  }
+  
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  
+  .nav-icon {
+    margin-right: 1rem;
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5)); /* 👈 Lueur douce */
+  }
+  
+  .nav-label {
+    font-weight: 500;
+  }
+  
+  /* Footer de la sidebar */
+  .sidebar-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+  }
+  
+  /* Overlay pour mobile */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.2); /* 👈 Overlay blanc glacé */
+    backdrop-filter: blur(8px) saturate(150%);
+    z-index: 999;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .sidebar {
+      transform: translateX(-100%);
+      width: 280px;
+    }
+  
+    .sidebar.open {
+      transform: translateX(0);
+    }
+  
+    .sidebar-overlay {
+      display: block;
+    }
+  
+    .close-btn {
+      display: block;
+    }
+  }
+  
+  /* États actifs */
+  .nav-link.active {
+    background: rgba(37, 99, 235, 0.1); /* 👈 Background bleu glacé */
+    backdrop-filter: blur(15px) saturate(150%);
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+    box-shadow: 
+      0 4px 25px rgba(37, 99, 235, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -1px 0 rgba(37, 99, 235, 0.1);
+    font-weight: 600;
+  }
+  
+  .nav-link.active .nav-icon {
+    color: var(--primary-color);
+    filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.4));
+  }
+  
+  /* Effet de cristal sur toute la sidebar */
+  .sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 50%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+    pointer-events: none;
+    z-index: -1;
+  }
+  
+  /* Animation subtile de l'image de profil */
+  .profile-image {
+    animation: profileFloat 4s ease-in-out infinite;
+  }
+  
+  @keyframes profileFloat {
+    0%, 100% {
+      transform: translateY(0px);
+      box-shadow: 
+        0 0 20px rgba(37, 99, 235, 0.3),
+        0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    50% {
+      transform: translateY(-3px);
+      box-shadow: 
+        0 0 25px rgba(37, 99, 235, 0.4),
+        0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+  }
+  
+  /* Effet de particules glacées (optionnel) */
+  .sidebar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.3) 1px, transparent 1px),
+      radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+      radial-gradient(circle at 40% 60%, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px, 80px 80px, 100px 100px;
+    pointer-events: none;
+    opacity: 0.3;
+    animation: sparkle 8s linear infinite;
+  }
+  
+  @keyframes sparkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+  }

@@ -1,0 +1,58 @@
+/* Reset et styles globaux */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+  }
+  
+  .App {
+    min-height: 100vh;
+  }
+  
+  /* Scroll smooth pour toute la page */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Variables CSS pour la cohérence des couleurs */
+  :root {
+    --primary-color: #2563eb;
+    --secondary-color: #64748b;
+    --accent-color: #f59e0b;
+    --bg-color: #f8f9fa;
+    --white: #ffffff;
+    --dark: #1e293b;
+    --text-light: #64748b;
+    --border-color: #e2e8f0;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --sidebar-width: 280px;
+  }
+  
+  /* Utilitaires */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  .section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 2rem;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .section {
+      min-height: auto;
+      padding: 1rem;
+    }
+  }
